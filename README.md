@@ -110,7 +110,9 @@ node index.js --port 8080 --token "$TOKEN" --login-url-pattern 'accounts\.sap\.c
    requests are accepted even before that.
 4. Server listens on specified port (default: 3000)
 
-Other flags: `--token`, `--login-url-pattern`, `--max-queue` (default 50),
+Other flags: `--chrome-arg <flag>` (repeatable: an extra Chrome flag, such as
+`--chrome-arg '--host-resolver-rules=MAP *.dev.getadri.app 127.0.0.1'` to reach a local
+stack's hostnames without editing `/etc/hosts`), `--token`, `--login-url-pattern`, `--max-queue` (default 50),
 `--max-timeout` (default 600000), `--result-max-bytes` (default 5242880),
 `--job-ttl-ms` (default 600000), `--max-tabs` (default 10), `--acquire-timeout` (wait
 for a free tab, default 30000), `--tab-idle-ttl` (default 1800000), `--tabs-as

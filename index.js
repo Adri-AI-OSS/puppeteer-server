@@ -65,7 +65,10 @@ function parseArgs(args) {
         jobTtlMs: undefined,
         acquireTimeoutMs: undefined,
         tabIdleTtlMs: undefined,
-        tabsAs: process.env.PUPPETEER_SERVER_TABS_AS || undefined
+        tabsAs: process.env.PUPPETEER_SERVER_TABS_AS || undefined,
+        // Extra Chrome flags (--chrome-arg, repeatable), e.g.
+        // "--host-resolver-rules=MAP *.example.test 127.0.0.1".
+        chromeArgs: []
     };
     const num = (v, flag) => {
         const n = Number(v);
@@ -96,6 +99,14 @@ function parseArgs(args) {
                 break;
             case '--headless':
                 options.headless = true;
+                break;
+            case '--chrome-arg':
+                if (!next || !next.startsWith('--')) {
+                    console.error('--chrome-arg expects a Chrome flag, e.g. --chrome-arg=--lang=en');
+                    process.exit(2);
+                }
+                options.chromeArgs.push(next);
+                i++;
                 break;
             case '--profile':
             case '-d':
@@ -397,7 +408,8 @@ async function main() {
     console.log('Initializing browser manager...');
     const browserManager = new BrowserManager({
         headless: options.headless,
-        profileDir: options.profileDir  // null unless --profile given; set post-bind
+        profileDir: options.profileDir,  // null unless --profile given; set post-bind
+        chromeArgs: options.chromeArgs
     });
 
     // Named tabs (main, agent tabs, throwaway tabs)
